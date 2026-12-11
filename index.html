@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenRA Touch (Web)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#10121a;overflow:hidden;color:#eceef4;font-family:system-ui,sans-serif}
+#canvas{display:none;width:100vw;height:100vh;outline:none}
+#status{position:fixed;left:0;right:0;top:45%;text-align:center;font-size:18px;letter-spacing:1px;display:none}
+#picker{position:fixed;inset:0;display:flex;flex-direction:column;padding:20px 36px;box-sizing:border-box}
+#picker h1{margin:0;text-align:center;color:#ffbe46;font-size:34px}
+#picker .sub{text-align:center;color:#aab8ce;font-size:18px;margin:2px 0 14px}
+#cards{flex:1;display:flex;gap:16px;min-height:0}
+.card{flex:1;background:#1e2332;border:2px solid #607494;border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;text-align:center}
+.card.missing{border-color:#ffbe46}
+.card:active{opacity:.7}
+.card .stripe{width:96px;height:8px;margin-bottom:18px}
+.card .title{font-size:26px;font-weight:bold}
+.card .tag{font-size:15px;color:#aab8ce;padding:6px 0 20px}
+.card .st{font-size:17px;font-weight:bold;padding:10px 8px;border-radius:12px;background:#303e5c;white-space:pre-line}
+.card.missing .st{background:#563a0e;color:#ffbe46}
+#bottom{display:flex;align-items:center;padding:14px 8px 0;gap:16px}
+#rsl{font-size:16px;padding:12px 16px;background:#303e5c;border:2px solid #607494;border-radius:14px;display:flex;flex-direction:column;gap:6px}
+#rscale{font-size:16px;background:#1d2638;color:#fff;border:1px solid #607494;border-radius:8px;padding:4px}
+#mode{flex:1;font-size:20px;font-weight:bold;padding:18px 24px;background:#303e5c;border:2px solid #607494;border-radius:14px;text-align:center;cursor:pointer;user-select:none}
+#ver{flex:1;text-align:right;font-size:12px;color:#aab8ce;white-space:pre-line}
+</style>
+</head>
+<body>
+<div id="picker">
+  <h1>OpenRA Touch</h1>
+  <div class="sub" id="sub">Choose a game</div>
+  <div id="cards"></div>
+  <div id="bottom">
+    <div id="mode">Content downloader / installer</div>
+    <label id="rsl">Render resolution
+      <select id="rscale"><option value="1">100%</option><option value="0.8">80%</option><option value="0.67">67%</option><option value="0.5">50%</option></select>
+    </label>
+    <div id="ver">Web build
+OpenRA is free software (GPLv3).
+No EA game files are included. Neon Precinct is original and built in.</div>
+  </div>
+</div>
+<canvas id="canvas" tabindex="1" oncontextmenu="event.preventDefault()"></canvas>
+<div id="status"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
