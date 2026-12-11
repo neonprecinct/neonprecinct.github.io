@@ -11,21 +11,19 @@ The page is a [.NET 10](https://dotnet.microsoft.com/) browser-wasm build (`blee
 | Game | On this site |
 |---|---|
 | Neon Precinct | Plays immediately. Art, audio, and music in `data/neonprecinct.bin` are original. |
-| Red Alert, Tiberian Dawn, Dune 2000 | The mod and engine files are included. The freeware game data is not. Quick Install fetches the OpenRA mirror list (that part works) and then the package zip. Those mirrors do not send `Access-Control-Allow-Origin`, so the browser blocks the zip and the install stops. |
+| Red Alert, Tiberian Dawn, Dune 2000 | The mod and engine files are included. The freeware game data is not in the repository. Quick Install downloads it through the hosted proxy below and stores it in the browser (IndexedDB). |
 
-No Command & Conquer, Red Alert, or Dune 2000 disc data, ROMs, or cutscene videos are in this repository.
+No Command & Conquer, Red Alert, or Dune 2000 disc data, ROMs, or cutscene videos are in this repository. The proxy only forwards the official OpenRA mirror list and package URLs. It does not keep a copy.
 
-Running `python3 serve.py` on your own machine still installs that freeware content: it downloads the packages itself and hands them to the browser. See `README.txt`.
+Running `python3 serve.py` on your own machine still installs that freeware content on the machine running the server, then hands the files to the browser. See `README.txt`. When `serve.py` is the page you opened, the game uses its same-origin `/proxy` instead of the hosted worker.
 
-### Making Quick Install work on the hosted site
+### Content proxy
 
-Deploy [`proxy-worker.js`](proxy-worker.js) as a free [Cloudflare Worker](https://developers.cloudflare.com/workers/) (a free account; nothing else). Then set the one constant at the top of the proxy block in [`main.js`](main.js):
+Quick Install on the hosted site uses a Cloudflare Worker deployed from [`proxy-worker.js`](proxy-worker.js):
 
-```javascript
-const CONTENT_PROXY_BASE = "https://<your-worker>.workers.dev/?url=";
-```
+`https://openra-proxy.nathansurvivor007.workers.dev/?url=`
 
-The value has to end with `?url=`. The game appends the mirror or package URL, the same way `serve.py`'s `/proxy?url=` works. Leave the constant empty to keep the direct in-browser attempt.
+That value is `CONTENT_PROXY_BASE` in [`main.js`](main.js). It has to end with `?url=`. The game appends the mirror or package URL. The package hosts do not send `Access-Control-Allow-Origin`; the worker fetches them and adds that header. `serve.py` is detected first and keeps local `/proxy?url=` when you run the page from it.
 
 ## Files
 

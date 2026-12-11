@@ -192,26 +192,25 @@ async function launch(mod) {
 }
 
 // Cross-origin downloads (OpenRA mirror lists and freeware content packages).
-// serve.py exposes same-origin /proxy?url= plus /np-content/*. GitHub Pages has
-// neither. The engine calls npProxyBase() and prefixes every remote URL with
-// the returned string. Throwing means "no proxy": the engine logs
-// "[web] no download proxy" and fetches the URL itself.
-// The package mirrors do not send Access-Control-Allow-Origin, so that direct
-// fetch of the zip fails in the browser. Deploy proxy-worker.js (a free
-// Cloudflare Worker) and set CONTENT_PROXY_BASE to
-// "https://<your-worker>.workers.dev/?url=" — it must end with "?url=".
-const CONTENT_PROXY_BASE = '';
-let contentProxyBase = CONTENT_PROXY_BASE;
+// The engine calls npProxyBase() and prefixes every remote URL with the
+// returned string. Throwing means "no proxy".
+// serve.py on this origin exposes /proxy?url= and /np-content/*. When that
+// installer answers, it wins. Otherwise the hosted Cloudflare Worker is used.
+// The value must end with "?url=".
+const CONTENT_PROXY_BASE = 'https://openra-proxy.nathansurvivor007.workers.dev/?url=';
+let contentProxyBase = '';
 
 async function detectContentProxy() {
-  if (contentProxyBase) return contentProxyBase;
   try {
     const r = await fetch('np-content/index?mod=ra', { cache: 'no-store' });
     const body = await r.text();
     // serve.py answers with JSON (a file list, or {"files":[]} when nothing is installed).
-    if (body.trimStart().startsWith('{'))
+    if (body.trimStart().startsWith('{')) {
       contentProxyBase = location.origin + '/proxy?url=';
-  } catch { /* static host: leave the proxy unset so the in-browser installer runs */ }
+      return contentProxyBase;
+    }
+  } catch { /* static host: fall through to the hosted proxy */ }
+  contentProxyBase = CONTENT_PROXY_BASE;
   return contentProxyBase;
 }
 

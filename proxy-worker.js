@@ -9,9 +9,10 @@
 // Deploy (free Cloudflare account, no other services):
 //   1. https://dash.cloudflare.com/ → Workers & Pages → Create → Hello World
 //   2. Replace the script with this file and deploy.
-//   3. In main.js set:
-//        const CONTENT_PROXY_BASE = "https://<your-worker>.workers.dev/?url=";
-//      The value must end with "?url=". The game appends the target URL.
+//   3. In main.js set CONTENT_PROXY_BASE to the worker origin plus "?url=".
+//      The hosted site uses:
+//        https://openra-proxy.nathansurvivor007.workers.dev/?url=
+//      The game appends the target URL. serve.py on the same origin still wins.
 //
 // The worker is not an open proxy. It only fetches HTTPS URLs on openra.net
 // (mirror lists, news, master server) and the official content-package
