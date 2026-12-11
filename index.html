@@ -25,6 +25,8 @@ html,body{margin:0;height:100%;background:#10121a;overflow:hidden;color:#eceef4;
 #rscale{font-size:16px;background:#1d2638;color:#fff;border:1px solid #607494;border-radius:8px;padding:4px}
 #mode{flex:1;font-size:20px;font-weight:bold;padding:18px 24px;background:#303e5c;border:2px solid #607494;border-radius:14px;text-align:center;cursor:pointer;user-select:none}
 #ver{flex:1;text-align:right;font-size:12px;color:#aab8ce;white-space:pre-line}
+#ver a,#ver a:visited{color:#aab8ce}
+#ver a:hover{color:#eceef4}
 </style>
 </head>
 <body>
@@ -39,7 +41,8 @@ html,body{margin:0;height:100%;background:#10121a;overflow:hidden;color:#eceef4;
     </label>
     <div id="ver">Web build
 OpenRA is free software (GPLv3).
-No EA game files are included. Neon Precinct is original and built in.</div>
+No EA game files are included. Neon Precinct is original and built in.
+<a href="https://github.com/neonprecinct/openra-touch/tree/neonprecinct-wasm">Source code (GPLv3)</a></div>
   </div>
 </div>
 <canvas id="canvas" tabindex="1" oncontextmenu="event.preventDefault()"></canvas>

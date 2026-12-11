@@ -35,6 +35,6 @@ The runtime loads the plain `.wasm` and `.js` files named in the boot config ins
 
 OpenRA is free software under the [GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html). Copyright (c) The OpenRA Developers and Contributors. Upstream source: [OpenRA/OpenRA](https://github.com/OpenRA/OpenRA).
 
-This browser build reports version `bleed-20261017` and assembly revision `e384755e08e6760d366dc2c3af5fb1cba02ac4b1`. The corresponding source for this port is on the [`source` branch](https://github.com/neonprecinct/neonprecinct.github.io/tree/source).
+This browser build reports version `bleed-20261017` and assembly revision `e384755e08e6760d366dc2c3af5fb1cba02ac4b1`. The corresponding source for this port is [neonprecinct/openra-touch](https://github.com/neonprecinct/openra-touch/tree/neonprecinct-wasm) (`neonprecinct-wasm`; also `openra-touch` and `neonprecinct`).
 
 Neon Precinct's sound effects and soundtrack are original and dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See the audio credits shipped inside the mod. Red Alert, Tiberian Dawn, and Dune 2000 remain the work of their original authors; this site only ships the GPL OpenRA mods for them, not their game data.
