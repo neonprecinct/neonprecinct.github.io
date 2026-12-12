@@ -6,6 +6,18 @@ This is a static WebAssembly build of [OpenRA](https://www.openra.net) Touch. Th
 
 The page is a [.NET 10](https://dotnet.microsoft.com/) browser-wasm build (`bleed-20261017`). It does not use threads or `SharedArrayBuffer`, so it does not need cross-origin isolation headers.
 
+## Screenshots
+
+![Game picker](docs/screenshots/game-picker.png)
+
+![Neon Precinct](docs/screenshots/neon-precinct.jpg)
+
+![Red Alert menu](docs/screenshots/red-alert-menu.jpg)
+
+![Skirmish lobby](docs/screenshots/skirmish-lobby.jpg)
+
+![In-game base](docs/screenshots/in-game-base.jpg)
+
 ## What installs from this site
 
 | Game | On this site |
