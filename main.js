@@ -197,7 +197,7 @@ async function launch(mod) {
 // serve.py on this origin exposes /proxy?url= and /np-content/*. When that
 // installer answers, it wins. Otherwise the hosted Cloudflare Worker is used.
 // The value must end with "?url=".
-const CONTENT_PROXY_BASE = 'https://openra-proxy.nathansurvivor007.workers.dev/?url=';
+const CONTENT_PROXY_BASE = 'https://openra-proxy.neonprecinct.workers.dev/?url=';
 let contentProxyBase = '';
 
 async function detectContentProxy() {

@@ -11,7 +11,7 @@
 //   2. Replace the script with this file and deploy.
 //   3. In main.js set CONTENT_PROXY_BASE to the worker origin plus "?url=".
 //      The hosted site uses:
-//        https://openra-proxy.nathansurvivor007.workers.dev/?url=
+//        https://openra-proxy.neonprecinct.workers.dev/?url=
 //      The game appends the target URL. serve.py on the same origin still wins.
 //
 // The worker is not an open proxy. It only fetches HTTPS URLs on openra.net

@@ -43,7 +43,7 @@ Running `python3 serve.py` on your own machine still installs that freeware cont
 
 Quick Install on the hosted site uses a Cloudflare Worker deployed from [`proxy-worker.js`](proxy-worker.js):
 
-`https://openra-proxy.nathansurvivor007.workers.dev/?url=`
+`https://openra-proxy.neonprecinct.workers.dev/?url=`
 
 That value is `CONTENT_PROXY_BASE` in [`main.js`](main.js). It has to end with `?url=`. The game appends the mirror or package URL. The package hosts do not send `Access-Control-Allow-Origin`; the worker fetches them and adds that header. `serve.py` is detected first and keeps local `/proxy?url=` when you run the page from it.
 
